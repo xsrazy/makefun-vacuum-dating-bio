@@ -50,6 +50,12 @@ end, dating-app fit, economical wording.
    crumbs turn you on."
    Loses to every other candidate: "I suck" is the most obvious
    vacuum joke there is, borrowed rather than built. Lowest freshness.
+
+Revision note (coordinator, after the builder's first draft): the
+draft validated the line but never checked for stray leading or
+trailing whitespace, so a copy-paste slip could have shipped a padded
+line; validate() now rejects that too. The winning line itself is
+unchanged: the revision only hardens the gate around it.
 """
 
 import os
@@ -69,6 +75,8 @@ def validate(line):
         raise ValueError("entry must be a single line")
     if "\u2014" in line:
         raise ValueError("entry must not contain an em dash")
+    if line != line.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     return line
 
 
